@@ -3,20 +3,20 @@ Instance: Notifi-1
 InstanceOf: ReacaoAdversa
 Description: "Exemplo de uma reacção adversa - mais simples sem dados"
 
-* identifier.system = "http:/example.org"
+* identifier.system = "http://example.org"
 * identifier.value = "1"
 
 * code = http://terminology.hl7.org/CodeSystem/MDRPOR#10037660 "Pyrexia"
 * status = #completed
 * actuality = #actual
-* subject.identifier.system = "https://instituição.pt/ids"
+* subject.identifier.system = "https://example.org/ids"
 * subject.identifier.value = "xxx"
 
 * detected = "2024-11-14"
 * recordedDate = "2024-11-14"
 * recorder = Reference(not-1)
 * seriousness = adr-gravidade-cs#HOSP "Hospitalização"
-* suspectEntity.instanceCodeableConcept = http://example.org#1 "Evrysdi / Risdiplam"
+* suspectEntity.instanceCodeableConcept.text = "Evrysdi / Risdiplam"
 
 
 
@@ -24,15 +24,17 @@ Description: "Exemplo de uma reacção adversa - mais simples sem dados"
 
 Instance: Notifi-2
 InstanceOf: ReacaoAdversa
-Description: "Exemplo de uma reacção adversa - Com toda a informação inclusa"
+Description: "Exemplo ilustrativo de uma reação adversa com recursos relacionados"
 
-* identifier.system = "http:/example.org"
+* identifier.system = "http://example.org"
 * identifier.value = "2"
 
 * code = http://terminology.hl7.org/CodeSystem/MDRPOR#10037660 "Pyrexia"
 * status = #completed
 * actuality = #actual
 * subject = Reference(pat-1)
+* occurrencePeriod.start = "2024-11-13"
+* occurrencePeriod.end = "2024-11-14"
 * recorder = Reference(not-1)
 
 * detected = "2024-11-14"
@@ -67,7 +69,7 @@ Description: "Exemplo de informação sobre o medicamento"
 
 * subject = Reference(pat-1)
 * medication = Reference(med1)
-* dosage.route = http://example.org#1 "Oral"
+* dosage.route.text = "Via oral"
 * effectiveDateTime = "2024-11-01"
 
 
@@ -76,7 +78,7 @@ Instance: med1
 InstanceOf: Medication
 Description: "Exemplo de informação sobre o medicamento"
 
-* code = http://example.org#1 "Evrysdi / Risdiplam"
+* code.text = "Evrysdi / Risdiplam"
 * batch.lotNumber = "a11234"
 
 
@@ -101,7 +103,7 @@ Usage: #example
 * identifier.system = "urn:example-org:sender.identifiers"
 * identifier.value = "efdd254b-0e09-4164-883e-35cf3871715f"
 * type = #message
-* timestamp = "2015-07-14T11:15:33+10:00"
+* timestamp = "2024-11-15T11:15:33Z"
 * entry[0].fullUrl = "http://example.org/MessageHeader/messageheader1"
 * entry[=].resource = messageheader1
 * entry[+].fullUrl = "http://example.org/AdverseEvent/Notifi-2"
@@ -119,3 +121,18 @@ Usage: #example
 
 
 
+
+// Dados inteiramente fictícios; não constitui diagnóstico ou orientação clínica.
+Instance: alergia-1
+InstanceOf: Alergia
+Description: "Exemplo fictício de risco de reação a medicamento; patient é obrigatório por herança R5."
+
+* identifier.system = "https://example.org/alergias"
+* identifier.value = "alergia-1"
+* patient = Reference(pat-1)
+* clinicalStatus = http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical#active
+* verificationStatus = http://terminology.hl7.org/CodeSystem/allergyintolerance-verification#unconfirmed
+* category = #medication
+* criticality = #unable-to-assess
+* code.text = "Amoxicilina (suspeita relatada, não confirmada)"
+* recordedDate = "2024-11-14"

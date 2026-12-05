@@ -495,3 +495,16 @@ Em FHIR R5, patient em AllergyIntolerance e status/actuality em AdverseEvent já
 1. Acordar lifecycle, seriedade/critérios, âmbito alergias/RAM e atores com responsáveis clínicos.
 2. Completar perfis/terminologias e exemplos, preservando requisitos já herdados de FHIR R5.
 3. Fechar CapabilityStatement/pesquisa/erros, narrativa PT-PT e verificação de navegação; executar Publisher/validator antes de publicar.
+
+
+## Implementação local — 05.12.2026
+
+Branch: `fix/revisao-issues-2026-12-05`.
+
+- Alterações editoriais relacionadas com #3, #5, #9, #10 e #16: títulos, narrativa PT-PT, versão R5 explícita, pacote e comando de validação corrigidos. Texto institucional de financiamento preservado.
+- Melhorias parciais em #8, #11, #14, #19, #20, #30, #32, #37 e #40: descrições de perfis e ações, limites e dependências, documentação de herança e datas, correção da descrição GravidadeCS, URIs e placeholders clínicos, exemplo de período e exemplo AllergyIntolerance.
+- Não foram alterados cardinalidades, bindings ou códigos locais, nem criados contratos REST, mapeamentos terminológicos ou requisitos Infarmed sem decisão dos responsáveis.
+- Continuam pendentes as decisões clínicas, fontes/versões/licenças terminológicas, arquitetura e lifecycle identificados na revisão. Não houve alteração de issues no GitHub.
+- A validação desta alteração deve ser distinguida da aceitação dos issues: SUSHI verifica a compilação, mas não substitui Publisher, validação terminológica, revisão clínica ou inspeção do HTML/logótipo (#2).
+
+Verificação local: SUSHI compilou 5 perfis, 6 modelos lógicos, 4 ValueSets, 3 CodeSystems e 9 instâncias com **0 erros e 3 avisos** (consulta da versão SUSHI e resolução automática dos pacotes tools/terminology latest, indisponíveis por rede). Publisher completo, validação remota e inspeção visual não executados.

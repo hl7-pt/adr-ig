@@ -12,7 +12,7 @@ canonical: https://hl7.pt/fhir/ADR
 #url: http://hl7.pt/ImplementationGuide/hl7.fhir.pt.adr
 name: ADRPTIG
 title: HL7 Portugal FHIR Implementation Guide para alergias e reacções adversas ao medicamento
-description: Example IG exercises many of the fields in a SUSHI configuration.
+description: Guia de implementação FHIR para o registo e a partilha de alergias e suspeitas de reações adversas a medicamentos.
 status: active
 license: CC0-1.0
 date: 2024-12-09
@@ -170,25 +170,25 @@ jurisdiction: urn:iso:std:iso:3166#PT "Portugal"
 
 pages:
   index.md:
-    title: Home Page   
+    title: Página inicial
   background.md:
     title: "Funcional"
   downloads.html:
     title: Downloads
   changes.html:
-    title: IG Change History
+    title: Histórico de alterações
   workflows.md:
-    title: Workflows
+    title: Fluxos de trabalho
   usage.md:
     title: Usar este IG
 
 
 menu:
-  Home: index.html
+  Página inicial: index.html
   Índice: toc.html
   Introdução:
     Funcional: background.html
-    Workflows: workflows.html
+    Fluxos de trabalho: workflows.html
   Artefactos: artifacts.html		
   Usar este IG: usage.html
 	
