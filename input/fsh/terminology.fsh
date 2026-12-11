@@ -78,7 +78,7 @@ Description:  "Causalidade ValueSet"
 CodeSystem: GravidadeCS
 Id:         adr-gravidade-cs
 Title:      "Gravidade RAM CodeSystem"
-Description: "Causalidade CodeSystem"
+Description: "Critérios locais de seriedade de uma RAM. A classificação sério/não sério e a intensidade clínica são conceitos distintos; o modelo e o binding requerem revisão clínica."
 //Morte - Risco de vida - Hospitalização - Incapacidade - Anomalia congenita - Clinicamente importante
 * ^experimental = true
 * ^caseSensitive = false
